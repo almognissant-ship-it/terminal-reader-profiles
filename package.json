@@ -1,0 +1,11 @@
+{
+  "name": "terminal-reader-profiles",
+  "version": "4.2.0",
+  "private": true,
+  "description": "Demo (fictional): reader timing profiles shipped over the air to a fleet of payment terminals.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.js"
+  }
+}

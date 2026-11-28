@@ -1,0 +1,34 @@
+{
+  "VPOS Touch": {
+    "4.1": {
+      "nfcTimeoutMs": 400
+    },
+    "4.2": {
+      "nfcTimeoutMs": 400
+    }
+  },
+  "Onyx": {
+    "4.1": {
+      "nfcTimeoutMs": 350
+    },
+    "4.2": {
+      "nfcTimeoutMs": 350
+    }
+  },
+  "Qore": {
+    "4.1": {
+      "nfcTimeoutMs": 380
+    },
+    "4.2": {
+      "nfcTimeoutMs": 380
+    }
+  },
+  "Marshall": {
+    "4.1": {
+      "nfcTimeoutMs": 500
+    },
+    "4.2": {
+      "nfcTimeoutMs": 500
+    }
+  }
+}
