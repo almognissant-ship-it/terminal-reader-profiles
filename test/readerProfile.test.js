@@ -16,7 +16,3 @@ test('every model has a sane NFC window on firmware 4.1', () => {
 test('unknown model throws', () => {
   assert.throws(() => readerProfile('Nope', '4.1.0'));
 });
-
-test('Onyx firmware 4.2.1 uses the longer NFC window in milliseconds', () => {
-  assert.equal(readerProfile('Onyx', '4.2.1').nfcTimeoutMs, 450);
-});

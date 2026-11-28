@@ -12,7 +12,7 @@
       "nfcTimeoutMs": 350
     },
     "4.2": {
-      "nfcTimeoutMs": 450
+      "nfcTimeoutMs": 0.45
     }
   },
   "Qore": {
