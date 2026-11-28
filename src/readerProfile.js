@@ -11,11 +11,17 @@ const BASE = {
   Marshall: { nfcTimeoutSec: 0.5 },
 };
 
+// Firmware 4.2 ships a new Onyx antenna that needs a longer NFC window.
+const FIRMWARE_OVERRIDES = {
+  '4.2': { Onyx: { nfcTimeoutSec: 0.45 } },
+};
+
 const firmwareLine = (fw) => String(fw).split('.').slice(0, 2).join('.');
 
 export function readerProfile(model, firmware) {
   const base = BASE[model];
   if (!base) throw new Error(`unknown model ${model}`);
-  const timeoutSec = base.nfcTimeoutSec;
-  return { model, firmware: firmwareLine(firmware), nfcTimeoutMs: Math.round(timeoutSec * 1000) };
+  const override = FIRMWARE_OVERRIDES[firmwareLine(firmware)]?.[model];
+  const timeoutSec = override?.nfcTimeoutSec ?? base.nfcTimeoutSec;
+  return { model, firmware: firmwareLine(firmware), nfcTimeoutMs: override ? timeoutSec : timeoutSec * 1000 };
 }
