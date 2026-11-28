@@ -20,3 +20,15 @@ test('unknown model throws', () => {
 test('Onyx firmware 4.2.1 uses the longer NFC window in milliseconds', () => {
   assert.equal(readerProfile('Onyx', '4.2.1').nfcTimeoutMs, 450);
 });
+
+test('shipped profiles match reader profiles for each firmware line', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { FIRMWARE_LINES } = await import('../src/readerProfile.js');
+  const shipped = JSON.parse(await readFile(new URL('../dist/profiles.json', import.meta.url), 'utf8'));
+  for (const model of MODELS) {
+    for (const firmware of FIRMWARE_LINES) {
+      assert.equal(shipped[model][firmware].nfcTimeoutMs,
+        readerProfile(model, `${firmware}.1`).nfcTimeoutMs, `${model} ${firmware}`);
+    }
+  }
+});
