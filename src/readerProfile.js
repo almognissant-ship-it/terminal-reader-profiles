@@ -23,5 +23,5 @@ export function readerProfile(model, firmware) {
   if (!base) throw new Error(`unknown model ${model}`);
   const override = FIRMWARE_OVERRIDES[firmwareLine(firmware)]?.[model];
   const timeoutSec = override?.nfcTimeoutSec ?? base.nfcTimeoutSec;
-  return { model, firmware: firmwareLine(firmware), nfcTimeoutMs: timeoutSec * 1000 };
+  return { model, firmware: firmwareLine(firmware), nfcTimeoutMs: override ? timeoutSec : timeoutSec * 1000 };
 }
